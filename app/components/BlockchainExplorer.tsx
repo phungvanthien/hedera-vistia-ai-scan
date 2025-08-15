@@ -1,5 +1,6 @@
 'use client';
 import React, { useEffect, useState, useRef } from 'react';
+import Image from 'next/image';
 import { useChat } from 'ai/react';
 import { createPublicClient, http, formatEther, Chain, PublicClient, Block, Transaction, defineChain } from 'viem';
 import { 
@@ -15,12 +16,14 @@ import {
   Clock,
   Hash,
   ChevronRight,
-  Maximize2
+  Maximize2,
+  Heart
 } from 'lucide-react';
 import { formatAssistantMessage } from '../utils/messageFormatter';
 import { formatAddress } from '../utils/formatUtils';
 import MermaidDiagram from './MermaidDiagram';
 import DiagramModal from './DiagramModal';
+import DonateModal from './DonateModal';
 
 // Configure HBAR Chain
 const HBARChain = defineChain({
@@ -65,6 +68,7 @@ const BlockchainExplorer = () => {
   const [mermaidChart, setMermaidChart] = useState<string | null>(null);
   const [isDiagramModalOpen, setIsDiagramModalOpen] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [isDonateModalOpen, setIsDonateModalOpen] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const { messages, input, handleInputChange, handleSubmit: chatHandleSubmit, isLoading, error, reload, stop, setInput } = useChat({
@@ -229,12 +233,12 @@ const BlockchainExplorer = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-black rounded-full flex items-center justify-center">
-                <Blocks className="w-6 h-6 text-white" />
+              <div className="w-10 h-10 rounded-lg overflow-hidden bg-white border flex items-center justify-center">
+                <Image src="/logo.svg" alt="VistiaScanAI logo" width={32} height={32} />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-gray-900">HederaScanAI</h1>
-                <p className="text-sm text-gray-500">AI-powered blockchain explorer and Agent</p>
+                <h1 className="text-xl font-bold text-gray-900">VistiaScanAI</h1>
+                <p className="text-sm text-gray-500">AI-driven blockchain explorer and autonomous agent</p>
               </div>
             </div>
             <div className="flex items-center gap-4">
@@ -242,12 +246,21 @@ const BlockchainExplorer = () => {
                 <span className="text-sm font-medium text-gray-600">Chain ID: 295</span>
               </div>
               {!isSearchMode && (
-                <button 
-                  onClick={fetchBlockchainData}
-                  className="p-2 text-gray-500 hover:text-gray-700"
-                >
-                  <RefreshCw className="w-5 h-5" />
-                </button>
+                <>
+                  <button 
+                    onClick={fetchBlockchainData}
+                    className="p-2 text-gray-500 hover:text-gray-700"
+                  >
+                    <RefreshCw className="w-5 h-5" />
+                  </button>
+                  <button 
+                    onClick={() => setIsDonateModalOpen(true)}
+                    className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-pink-500 to-red-500 text-white rounded-lg hover:from-pink-600 hover:to-red-600 transition-colors"
+                  >
+                    <Heart className="w-4 h-4" />
+                    <span className="text-sm font-medium">Donate</span>
+                  </button>
+                </>
               )}
             </div>
           </div>
@@ -477,9 +490,9 @@ const BlockchainExplorer = () => {
                       <p className="text-sm text-gray-500">No transactions found</p>
                     </div>
                   ) : (
-                    recentTransactions.map((transaction) => (
+                    recentTransactions.map((transaction, index) => (
                       <div 
-                        key={transaction.hash} 
+                        key={`${transaction.hash}-${index}`} 
                         className="px-6 py-4 hover:bg-gray-50 cursor-pointer transition-colors"
                         onClick={() => handleSearch(transaction.hash)}
                       >
@@ -512,11 +525,15 @@ const BlockchainExplorer = () => {
         )}
       </div>
 
-      {/* Add the modal component */}
+      {/* Add the modal components */}
       <DiagramModal
         isOpen={isDiagramModalOpen}
         onClose={() => setIsDiagramModalOpen(false)}
         chart={mermaidChart || ''}
+      />
+      <DonateModal
+        isOpen={isDonateModalOpen}
+        onClose={() => setIsDonateModalOpen(false)}
       />
     </div>
   );

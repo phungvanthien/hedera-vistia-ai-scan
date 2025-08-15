@@ -4,8 +4,8 @@ import { Inter } from 'next/font/google';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata = {
-  title: 'HEDERASCANAI - AI Powered Blockchain Exploration',
-  description: 'AI-powered blockchain explorer for detailed transaction analysis',
+  title: 'VistiaScanAI - AI Driven Blockchain Exploration',
+  description: 'AI-driven blockchain explorer for detailed transaction analysis',
 };
 
 export default function RootLayout({

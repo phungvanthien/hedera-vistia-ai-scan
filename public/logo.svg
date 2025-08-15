@@ -1,0 +1,12 @@
+<svg width="256" height="256" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VistiaScanAI logo">
+  <defs>
+    <linearGradient id="v" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+  </defs>
+  <!-- Simple, bold tile with V mark for small-size clarity -->
+  <rect x="16" y="16" width="96" height="96" rx="20" ry="20" fill="#0F172A"/>
+  <path d="M36 52 L58 88 L92 40" fill="none" stroke="url(#v)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
